@@ -23,7 +23,7 @@ import majalah2 from "@/assets/ggs-beauty-majalah-lembut-02-hair.png.asset.json"
 import majalah3 from "@/assets/ggs-beauty-majalah-lembut-03-pedicure-massage.png.asset.json";
 import majalah4 from "@/assets/ggs-beauty-majalah-lembut-04-suasana-salon.png.asset.json";
 import treatNails from "@/assets/ggs-beauty-treat-your-nails.png.asset.json";
-import cbdCreambath from "@/assets/ggs-beauty-cbd-hair-mask-creambath.png.asset.json";
+import cbdCreambath from "@/assets/ggs-beauty-cbd-creambath-lega.png.asset.json";
 import nailArt1 from "@/assets/ggs-beauty-nail-art-foto-baru-01.png.asset.json";
 import nailArt2 from "@/assets/ggs-beauty-nail-art-foto-baru-02.png.asset.json";
 import nailArt4 from "@/assets/ggs-beauty-nail-art-jam-buka-tajam-04.png.asset.json";
