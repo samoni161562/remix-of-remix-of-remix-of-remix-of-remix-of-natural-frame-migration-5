@@ -71,7 +71,7 @@ d.rounded_rectangle(q(CX - mw / 2, BY0 - 56, CX + mw / 2, BY0 + 50), radius=53 *
 d.text(q(CX, BY0 - 4), BENEFITS[0], font=mf, fill=WHITE, anchor='mm')
 bf = font('Nunito.ttf', 58, 600)
 for i, t in enumerate(BENEFITS[1]):
-    y = BY0 + 100 + i * 70
+    y = BY0 + 94 + i * 67
     d.ellipse(q(662 - 27, y - 27, 662 + 27, y + 27), fill=TEAL + (255,))
     d.line([q(662 - 13, y + 1), q(662 - 4, y + 11), q(662 + 14, y - 10)], fill=WHITE, width=7 * Q, joint='curve')
     d.text(q(726, y - 2), t, font=bf, fill=DARK, anchor='lm')

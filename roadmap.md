@@ -72,3 +72,4 @@
 - [x] Nail Art 3: hapus dari halaman
 - [x] Unduhan di HP: lewat menu bagikan (Simpan Gambar) supaya masuk Galeri
 - [x] Treat Your Nails: desain promo nail (mulai 35.000) dengan frame Beauty tanpa kepang, teks dan gambar kualitas tinggi
+- [x] CBD Hair Mask & Creambath: slide promo (Creambath start 80.000) dengan frame Beauty tanpa kepang, teks dan gambar kualitas tinggi, tampil di Cewek Terbaru

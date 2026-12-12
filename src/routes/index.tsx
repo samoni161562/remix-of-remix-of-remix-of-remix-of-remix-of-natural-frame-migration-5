@@ -23,6 +23,7 @@ import majalah2 from "@/assets/ggs-beauty-majalah-lembut-02-hair.png.asset.json"
 import majalah3 from "@/assets/ggs-beauty-majalah-lembut-03-pedicure-massage.png.asset.json";
 import majalah4 from "@/assets/ggs-beauty-majalah-lembut-04-suasana-salon.png.asset.json";
 import treatNails from "@/assets/ggs-beauty-treat-your-nails.png.asset.json";
+import cbdCreambath from "@/assets/ggs-beauty-cbd-hair-mask-creambath.png.asset.json";
 import nailArt1 from "@/assets/ggs-beauty-nail-art-foto-baru-01.png.asset.json";
 import nailArt2 from "@/assets/ggs-beauty-nail-art-foto-baru-02.png.asset.json";
 import nailArt4 from "@/assets/ggs-beauty-nail-art-jam-buka-tajam-04.png.asset.json";
@@ -77,6 +78,7 @@ const LIBUR: Poster[] = [
 ];
 
 const CEWEK_TERBARU: Poster[] = [
+  { label: "CBD Creambath", src: cbdCreambath.url, file: "ggs-beauty-cbd-hair-mask-creambath-HD.png", alt: "GGS Beauty CBD Hair Mask & Creambath: rambut sehat, lembut dan berkilau; tangan memegang CBD Keratin Pro Daily Hair Mask di atas rambut cokelat panjang, manfaat menutrisi, melembutkan, melindungi dan mengurangi rambut rusak, Creambath start 80.000, logo bulat dan tulisan Beauty, pita footer asli tanpa kepang" },
   { label: "Treat Your Nails", src: treatNails.url, file: "ggs-beauty-treat-your-nails-HD.png", alt: "GGS Beauty Treat Your Nails: cari nail art yang pas untuk kamu, percayakan pada ahlinya; foto penuh kuku pink mengilap, label Hasil Tahan Lama, Trendy Design dan Suasana Relaks, promo mulai 35.000, logo bulat dan tulisan Beauty, pita footer asli tanpa kepang" },
   { label: "Nail Art 1", src: nailArt1.url, file: "ggs-beauty-nail-art-01-HD.png", alt: "GGS Beauty Nail Art slide 1: tangan bergelang dan bercincin emas dengan kuku cokelat metalik di atas nampan Beauty dan alas pink berkilau, foto penuh sampai tepi, logo bulat dan tulisan Beauty, pita footer asli" },
   { label: "Nail Art 2", src: nailArt2.url, file: "ggs-beauty-nail-art-02-HD.png", alt: "GGS Beauty Nail Art slide 2: dua tangan dengan kuku cokelat metalik memegang nampan GGS Studio Beauty berserpihan emas, foto penuh sampai tepi, logo bulat dan tulisan Beauty, pita footer asli" },
