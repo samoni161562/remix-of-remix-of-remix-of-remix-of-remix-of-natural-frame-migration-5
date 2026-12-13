@@ -1,5 +1,5 @@
-"""Run: python3 scripts/test_harga_promo.py  — GGS Cowok weekend promo: 50% off, haircuts and haircut packages 20% off. GGS Beauty Nataru promo: 30% off with the owner's exceptions."""
-from harga_promo import harga_promo, promo_baris, SLIDES, SLIDES_COWOK, DISKON, DISKON_COWOK, DISKON_BEAUTY, DISKON_NATARU_BEAUTY
+"""Run: python3 scripts/test_harga_promo.py  — GGS Cowok Nataru promo: 30% off Hair Styling only. GGS Beauty Nataru promo: 30% off with the owner's exceptions."""
+from harga_promo import harga_promo, promo_baris, SLIDES, SLIDES_COWOK, DISKON_COWOK, DISKON_NATARU_COWOK, DISKON_BEAUTY, DISKON_NATARU_BEAUTY
 
 def test_single_price_is_halved():
     assert harga_promo('50.000') == '25.000'
@@ -54,23 +54,18 @@ def cowok_promo(name):
     for _, secs in SLIDES_COWOK:
         for title, rows in secs:
             for r in rows:
-                if r[0] == name: return harga_promo(r[1], DISKON_COWOK.get(title, DISKON))
+                if r[0] == name: return promo_baris(r[0], r[1], DISKON_COWOK.get(title, DISKON_NATARU_COWOK))
+    raise KeyError(name)
 
-def test_cowok_haircut_is_20_percent_off():
-    assert cowok_promo('Anak & Pelajar') == '20.000'
-    assert cowok_promo('Dewasa (only cut)') == '28.000'
-    assert cowok_promo('Botak Licin') == '32.000'
-    assert cowok_promo('Panjang Gondrong') == '32.000'
+def test_cowok_nataru_promo_is_hair_styling_only():
+    for _, secs in SLIDES_COWOK:
+        for title, rows in secs:
+            for r in rows: assert (cowok_promo(r[0]) is not None) == (title == 'Hair Styling'), r[0]
 
-def test_cowok_haircut_packages_are_20_percent_off():
-    assert cowok_promo('Paket G (Ganteng)') == '36.000'
-    assert cowok_promo('Paket GP (Ganteng Pisan)') == '40.000'
-    assert cowok_promo('Paket GPS (Ganteng Pisan Sob)') == '80.000'
-    assert cowok_promo('Paket GPSS (Ganteng Pisan Sob Sob)') == '60.000'
-
-def test_cowok_other_treatments_stay_50_percent_off():
-    assert cowok_promo('Keramas') == '5.000'
-    assert cowok_promo('Colouring Bleaching') == '175.000'
+def test_cowok_hair_styling_is_30_percent_off():
+    assert cowok_promo('Perming') == '175.000'
+    assert cowok_promo('Keratin Smoothing') == '210.000'
+    assert cowok_promo('Colouring Bleaching') == '245.000'
 
 def test_beauty_children_haircut_is_not_in_the_promo_but_other_children_treatments_are():
     kids = dict((r[0], promo_baris(r[0], r[1], DISKON_BEAUTY.get(t, DISKON_NATARU_BEAUTY))) for _, secs in SLIDES for t, rs in secs if t == 'Khusus Treatment Anak' for r in rs)

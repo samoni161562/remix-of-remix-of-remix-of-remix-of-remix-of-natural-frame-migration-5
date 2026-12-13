@@ -1,11 +1,12 @@
 """GGS Beauty price list (from the owner's GGS-Price-List.pdf; Nataru promo: DISKON_NATARU_BEAUTY), GGS Cowok price list (from the owner's GGS.png, written out
-in full rupiah so halves like 12.500 stay exact) and the weekend promo rule: 50% off every normal price, except the GGS Cowok
-sections in DISKON_COWOK (everything that includes a haircut), which get 20% off. GGS Beauty exceptions: sections in DISKON_BEAUTY
+in full rupiah so halves like 12.500 stay exact; Nataru promo: DISKON_NATARU_COWOK, only for sections not set to 0 in DISKON_COWOK).
+DISKON is only the default of harga_promo(). GGS Beauty exceptions: sections in DISKON_BEAUTY
 (0 = not in the promo), rows in TANPA_DISKON (normal price only) and rows in HARGA_KHUSUS (a promo price the owner set by hand)."""
 import re
 
 DISKON = 0.5
-DISKON_COWOK = {'Hair Cut': 0.2, 'Paket Ekonomis': 0.2}      # GGS Cowok section title -> discount; other sections use DISKON
+DISKON_NATARU_COWOK = 0.3                                    # GGS Cowok Nataru promo (14-31 Dec 2026): only Hair Styling is in the promo
+DISKON_COWOK = {'Hair Cut': 0, 'Addition': 0, 'Paket Ekonomis': 0}   # GGS Cowok section title -> discount; 0 means normal price only
 
 DISKON_NATARU_BEAUTY = 0.3                                   # GGS Beauty Nataru promo (14-31 Dec 2026): 30% off unless listed below
 DISKON_BEAUTY = {'Bundling Package': 0, 'Haircuts & Styling': 0}   # GGS Beauty section title -> discount; 0 means normal price only

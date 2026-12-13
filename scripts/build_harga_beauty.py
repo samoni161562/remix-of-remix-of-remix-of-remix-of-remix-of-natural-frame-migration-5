@@ -1,4 +1,4 @@
-"""GGS Beauty and GGS Cowok weekend-promo price slides, 2160x2880, one per category tab: normal price struck through, 50% price beside it.
+"""GGS Beauty and GGS Cowok promo price slides, 2160x2880, one per category tab: normal price struck through, promo price beside it.
 Data and the discount rule live in harga_promo.py. The slides are posted together with GGS Cowok, so they wear the shared
 collab frame from build_libur_collab.py (same header and footer as the promo cover), with the photos veiled to a faint texture.
 When the frame inputs are gone, set HARGA_BASE to a folder of finished slides (1.png .. 7.png, cowok1.png ..) and HARGA_FONTS to the
@@ -6,7 +6,7 @@ Google Fonts variable TTFs: each slide is then lifted from its finished PNG and 
 import os, sys
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
-from harga_promo import SLIDES, SLIDES_COWOK, promo_baris, DISKON, DISKON_COWOK, DISKON_BEAUTY, DISKON_NATARU_BEAUTY
+from harga_promo import SLIDES, SLIDES_COWOK, promo_baris, DISKON, DISKON_COWOK, DISKON_BEAUTY, DISKON_NATARU_BEAUTY, DISKON_NATARU_COWOK
 
 VEIL = [0, 1, 1.1, 1.2, 2]                           # keep the whole page under the paper veil: prices need a calm background
 BASE, FONTS2 = os.environ.get('HARGA_BASE'), os.environ.get('HARGA_FONTS', '')
@@ -68,7 +68,7 @@ def slide(slides, T, i, disc):                       # disc: section title -> di
     of_ = F('dm-sans-500-normal', round(ns * .78)); pf = F('dm-sans-700-normal', round(ns * 1.04))
     y = cy0 + PADV
     for title, rows in sections:
-        dk = disc.get(title, DISKON_NATARU_BEAUTY if T is BEAUTY_T else DISKON)
+        dk = disc.get(title, DISKON_NATARU_BEAUTY if T is BEAUTY_T else DISKON_NATARU_COWOK)
         d.text((xl, y + HH * .56), title, font=F('playfair-display-700-normal', 58), fill=T['text'], anchor='lm')
         if dk:
             d.text((xn, y + HH * .6), 'NORMAL', font=F('dm-sans-700-normal', 30), fill=T['soft'], anchor='rm')

@@ -7,8 +7,8 @@ import harga4 from "@/assets/ggs-harga-nataru-beauty-30-4-treatment.png.asset.js
 import harga5 from "@/assets/ggs-harga-nataru-beauty-30-5-massage.png.asset.json";
 import harga6 from "@/assets/ggs-harga-nataru-beauty-30-6-body.png.asset.json";
 import harga7 from "@/assets/ggs-harga-nataru-beauty-30-7-paket-anak-samakan.png.asset.json";
-import hargaCowok1 from "@/assets/ggs-harga-nataru-cowok-1-hair-cut-20.png.asset.json";
-import hargaCowok2 from "@/assets/ggs-harga-nataru-cowok-2-paket-20.png.asset.json";
+import hargaCowok1 from "@/assets/ggs-harga-nataru-cowok-30-1-hair-cut-addition.png.asset.json";
+import hargaCowok2 from "@/assets/ggs-harga-nataru-cowok-30-2-styling-paket.png.asset.json";
 import beauty from "@/assets/ggs-feed-81-libur-tengah.png.asset.json";
 import beautyBaru from "@/assets/ggs-beauty-libur-footer-polos.png.asset.json";
 import promo from "@/assets/ggs-promo-nataru-jendela.png.asset.json";
@@ -66,8 +66,8 @@ const HARGA_BEAUTY: Poster[] = [
 ];
 
 const HARGA_COWOK: Poster[] = [
-  { label: "Hair Cut & Addition", src: hargaCowok1.url, file: "ggs-cowok-harga-promo-1-hair-cut-addition-HD.png", alt: "GGS Barber harga promo weekend 12 – 13 Desember 2026, Hair Cut diskon 20% dan Addition diskon 50%, harga normal dicoret" },
-  { label: "Styling & Paket", src: hargaCowok2.url, file: "ggs-cowok-harga-promo-2-styling-paket-HD.png", alt: "GGS Barber harga promo weekend 12 – 13 Desember 2026, Hair Styling diskon 50% dan Paket Ekonomis diskon 20%, harga normal dicoret" },
+  { label: "Hair Cut & Addition", src: hargaCowok1.url, file: "ggs-cowok-harga-promo-1-hair-cut-addition-HD.png", alt: "GGS Barber harga promo Nataru 14 – 31 Desember 2026, Hair Cut dan Addition harga normal, tidak termasuk promo" },
+  { label: "Styling & Paket", src: hargaCowok2.url, file: "ggs-cowok-harga-promo-2-styling-paket-HD.png", alt: "GGS Barber harga promo Nataru 14 – 31 Desember 2026, Hair Styling diskon 30% dengan harga normal dicoret, Paket Ekonomis harga normal, tidak termasuk promo" },
 ];
 
 const LIBUR: Poster[] = [
