@@ -1,50 +1,27 @@
-"""Build a 2160x3840 Beauty pedicure Story whose centred 2160x2880 crop is a complete feed cover.
-The owner's header and scalloped contact footer are lifted pixel for pixel from BASE; PHOTO is the
-beauty_light-processed salon photo. Story-only extensions stay above and below the 3:4 safe area.
-Inputs: BASE and PHOTO environment variables. Output: first command-line argument."""
+"""Build a full-photo 2160x3840 Beauty pedicure Story with a centred 3:4 feed-safe crop.
+The photo reaches the top edge: no paper cap, veil, fade or header shadow. The established Beauty
+logo, keylined wordmark and scalloped contact footer are reused unchanged from the full-frame nail
+slides. All branding and the treatment sit inside the central 2160x2880 crop; the footer continues
+through the lower Story margin. Inputs: BEAUTY_BASE, NAIL_LOGO_FROM and PHOTO; output is argv[1]."""
 import os, sys
-import numpy as np
-from PIL import Image, ImageDraw, ImageFilter, ImageOps
+OUTPUT = sys.argv[1]
+sys.argv = [sys.argv[0], os.path.dirname(OUTPUT) + '/nail-frame/']
+exec(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'build_nail_beauty.py')).read().split('# --- pages')[0])
 from pertajam_foto import tajam
 
-BASE = os.environ['BASE']
-PHOTO = os.environ['PHOTO']
-W, H, FH, TOP, CX = 2160, 3840, 2880, 480, 1080
-PAPER = (253, 240, 243)
-HEAD = 500
-FY0, FR = round(1253.5 * (W / 1050)) + 20, 54
+TOP, SH = 480, 3840
+photo = Image.open(os.environ['PHOTO']).convert('RGB')
+story = ImageOps.fit(photo, (W, SH), method=Image.Resampling.LANCZOS, centering=(.5, .5))
+story = tajam(story, 1.2, 50, 2)
 
-base = Image.open(BASE).convert('RGB')
-photo = Image.open(PHOTO).convert('RGB')
-# The central feed cover: the worker's face, hands and the customer's feet all remain in this crop.
-feed = ImageOps.fit(photo, (W, FH), method=Image.Resampling.LANCZOS, centering=(.5, .45))
-feed = tajam(feed, 1.2, 50, 2)
+# Full, undimmed photo behind the unchanged header artwork; no overlay above it.
+story.paste(logo, (LOGO_BOX[0], LOGO_BOX[1] + TOP), logo)
+story.paste(word_keyline, (WORD_POS[0], WORD_POS[1] + TOP), word_keyline)
+story.paste(word_big, (WORD_POS[0], WORD_POS[1] + TOP), word_big)
 
-# Established Beauty header, melting into the photo just like the documentation posters.
-ys = np.arange(FH, dtype=np.float32)
-veil = np.interp(ys, [0, HEAD, 800, 960], [1, 1, .9, 0])[:, None, None]
-mix = np.clip((ys - (HEAD - 40)) / 40, 0, 1)[:, None, None]
-top = np.asarray(base, np.float32) * (1 - mix) + np.array(PAPER, np.float32) * mix
-feed = Image.fromarray((np.asarray(feed, np.float32) * (1 - veil) + top * veil).astype(np.uint8))
-
-# Original scalloped footer and contact rows; nothing is redrawn or rescaled.
-S = 2
-pm = Image.new('L', (W * S, FH * S), 0)
-pd = ImageDraw.Draw(pm)
-pd.rectangle((0, FY0 * S, W * S, FH * S), fill=255)
-for x in range(-FR, W + 2 * FR, 2 * FR):
-    pd.ellipse(((x - FR) * S, (FY0 - FR) * S, (x + FR) * S, (FY0 + FR) * S), fill=255)
-pm = pm.resize((W, FH), Image.Resampling.LANCZOS)
-sh = Image.new('L', (W, FH), 0)
-sh.paste(pm, (0, -10))
-feed.paste(Image.new('RGB', (W, FH), (90, 20, 50)), (0, 0), sh.filter(ImageFilter.GaussianBlur(30)).point(lambda v: v * .35))
-feed.paste(base, (0, 0), pm)
-
-# The centre crop is exactly the feed cover. Extend its first/last rows into Story UI margins,
-# so there are no visible seams and no branding sits outside the 3:4 crop.
-story = Image.new('RGB', (W, H), PAPER)
-story.paste(feed.crop((0, 0, W, 1)).resize((W, TOP)), (0, 0))
-story.paste(feed, (0, TOP))
-story.paste(feed.crop((0, FH - 1, W, FH)).resize((W, TOP)), (0, TOP + FH))
-assert story.crop((0, TOP, W, TOP + FH)).tobytes() == feed.tobytes()
-story.save(sys.argv[1], optimize=True)
+# Original footer, without an added shadow, inside the feed-safe crop; extend only its final
+# colour row through the lower Story interface margin so no contact text sits outside the crop.
+story.paste(base, (0, TOP), pm)
+last_row = base.crop((0, H - 1, W, H)).resize((W, TOP))
+story.paste(last_row, (0, TOP + H))
+story.save(OUTPUT, optimize=True)
