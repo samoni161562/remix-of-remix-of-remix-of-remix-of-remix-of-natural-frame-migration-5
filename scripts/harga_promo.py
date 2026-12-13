@@ -7,10 +7,10 @@ import re
 DISKON = 0.5
 DISKON_COWOK = {'Hair Cut': 0.2, 'Paket Ekonomis': 0.2}      # GGS Cowok section title -> discount; other sections use DISKON
 
-DISKON_BEAUTY = {'Bundling Package': 0}                      # GGS Beauty section title -> discount; 0 means normal price only
+DISKON_NATARU_BEAUTY = 0.3                                   # GGS Beauty Nataru promo (14-31 Dec 2026): 30% off unless listed below
+DISKON_BEAUTY = {'Bundling Package': 0, 'Haircuts & Styling': 0}   # GGS Beauty section title -> discount; 0 means normal price only
 TANPA_DISKON = {'Motif', 'Motif sulit', 'Tambah aksesoris'}  # rows that stay at the normal price
-HARGA_KHUSUS = {'Kuku asli polos/glitter': '35.000', 'Kuku asli kaki': '35.000',     # row -> promo price set by the owner
-                'Treatment kutu anak (1-5 th) + catok': '100.000', 'Treatment kutu dewasa + catok': '135.000'}
+HARGA_KHUSUS = {'Kuku asli polos/glitter': '35.000', 'Kuku asli kaki': '35.000'}     # row -> promo price set by the owner
 
 def rupiah(n):
     return f'{n:,}'.replace(',', '.')

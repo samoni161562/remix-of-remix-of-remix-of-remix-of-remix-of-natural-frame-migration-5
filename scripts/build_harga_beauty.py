@@ -6,7 +6,7 @@ Google Fonts variable TTFs: each slide is then lifted from its finished PNG and 
 import os, sys
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
-from harga_promo import SLIDES, SLIDES_COWOK, promo_baris, DISKON, DISKON_COWOK, DISKON_BEAUTY
+from harga_promo import SLIDES, SLIDES_COWOK, promo_baris, DISKON, DISKON_COWOK, DISKON_BEAUTY, DISKON_NATARU_BEAUTY
 
 VEIL = [0, 1, 1.1, 1.2, 2]                           # keep the whole page under the paper veil: prices need a calm background
 BASE, FONTS2 = os.environ.get('HARGA_BASE'), os.environ.get('HARGA_FONTS', '')
@@ -68,7 +68,7 @@ def slide(slides, T, i, disc):                       # disc: section title -> di
     of_ = F('dm-sans-500-normal', round(ns * .78)); pf = F('dm-sans-700-normal', round(ns * 1.04))
     y = cy0 + PADV
     for title, rows in sections:
-        dk = disc.get(title, DISKON)
+        dk = disc.get(title, DISKON_NATARU_BEAUTY if T is BEAUTY_T else DISKON)
         d.text((xl, y + HH * .56), title, font=F('playfair-display-700-normal', 58), fill=T['text'], anchor='lm')
         if dk:
             d.text((xn, y + HH * .6), 'NORMAL', font=F('dm-sans-700-normal', 30), fill=T['soft'], anchor='rm')
