@@ -78,3 +78,4 @@
 - [x] Daftar harga Beauty promo Nataru 30%: bundling, haircut & styling, motif, motif sulit, aksesoris tidak promo; kuku asli polos & kuku asli kaki 35.000
 - [x] Poster Nataru dirombak: judul NATARU berhias dekor Natal & Tahun Baru (AI), dua orang keluar dari jendela
 - [x] Daftar harga Cowok promo Nataru: hanya Hair Styling diskon 30%; Hair Cut, Addition dan Paket Ekonomis harga normal
+- [x] Slide Harga Beauty dan Cowok: latar bawah tanpa bayangan, diteruskan sampai tepi bawah

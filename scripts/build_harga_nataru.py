@@ -1,5 +1,5 @@
 """Re-dresses the finished Beauty and Barber price slides in the Nataru look, prices untouched (they change later in harga_promo.py).
-Each finished slide (HARGA_NATARU_IN: <name>.png) keeps its header, price card and footer; the space around the card becomes the soft
+Each finished slide (HARGA_NATARU_IN: <name>.png) keeps its header, price card and the footer ribbons (no shadow band, the bokeh runs to the bottom edge); the space around the card becomes the soft
 bokeh of the finished Nataru poster (COLLAB_DIR/nataru.png), and the title block becomes the AI-drawn NATARU lettering, a red date pill and
 red/gold category tabs. Usage: build_harga_nataru.py <in.png> <out.png> <beauty|cowok> <tab index> <tab,tab,...>"""
 import os, sys
@@ -8,6 +8,7 @@ from PIL import Image, ImageDraw, ImageFont, ImageFilter
 DIR = os.environ.get('COLLAB_DIR', '/tmp/nataru/'); FONTS = DIR + 'fonts/'
 W, H, CX = 2160, 2880, 1080
 RED, RED_D, GL, INK = (206, 32, 48), (120, 14, 34), (232, 176, 70), (22, 23, 22)
+RING = 12                                                        # width of the cream ring around the Book Now disc
 src, out, brand, cur, tabs = sys.argv[1], sys.argv[2], sys.argv[3], int(sys.argv[4]), sys.argv[5].split(',')
 PILL = ('HARGA BEAUTY' if brand == 'beauty' else 'HARGA BARBER') + '  ·  PROMO NATARU 14 – 31 DES 2026'
 def M(s, w):
@@ -23,11 +24,17 @@ side = art.crop((0, 1150, 130, 2050)); bg = Image.new('RGB', (W, H)); bg.paste(s
 bg = bg.filter(ImageFilter.GaussianBlur(60))
 bg = Image.blend(bg, Image.new('RGB', (W, H), (252, 238, 236)), .35)
 keep = np.zeros((H, W), np.float32); keep[:430] = 1; keep[430:520] = np.linspace(1, 0, 90)[:, None]
-keep[2496:] = 1; keep[2470:2496] = np.linspace(0, 1, 26)[:, None]
-keep = np.maximum(keep, np.asarray(card, np.float32) / 255)[:, :, None]
+# footer: keep only the two ribbons and the Book Now disc, so the bokeh runs to the bottom edge with no grey shadow band above them
+FY = 2470; f = a[FY:]; solid = ((f.max(2) - f.min(2) > 30) | (f.max(2) < 90)).astype(np.uint8) * 255
+dark = f.max(2) < 70; col = np.where(dark[:, CX])[0]; rows = range(col[0], col[-1] + 1)
+half = [max(np.where(~dark[y, CX:])[0][0], np.where(~dark[y, CX::-1])[0][0]) for y in rows]; r = max(half); yc = FY + rows[int(np.argmax(half))]
+foot = Image.new('L', (W, H), 0); foot.paste(Image.fromarray(solid).filter(ImageFilter.MinFilter(3)), (0, FY))
+ImageDraw.Draw(foot).ellipse((CX - r - RING, yc - r - RING, CX + r + RING, yc + r + RING), fill=255)
+foot = np.asarray(foot.filter(ImageFilter.GaussianBlur(1)), np.float32) / 255
+keep = np.maximum(np.maximum(keep, foot), np.asarray(card, np.float32) / 255)[:, :, None]
 new = Image.fromarray((a * keep + np.asarray(bg, np.float32) * (1 - keep)).astype(np.uint8))
 sh = Image.new('L', (W, H), 0); sh.paste(card.filter(ImageFilter.GaussianBlur(30)).point(lambda v: v * .35), (0, 18))
-sh = Image.fromarray((np.asarray(sh, np.float32) * (1 - np.asarray(card, np.float32) / 255)).astype(np.uint8))
+sh = Image.fromarray((np.asarray(sh, np.float32) * (1 - np.asarray(card, np.float32) / 255) * (1 - foot)).astype(np.uint8))
 new.paste(Image.new('RGB', (W, H), (90, 20, 35)), (0, 0), sh); d = ImageDraw.Draw(new)
 
 # NATARU lettering cut from the artwork (with its baubles and holly), feathered into the bokeh
