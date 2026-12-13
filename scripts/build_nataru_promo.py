@@ -7,6 +7,7 @@ exec(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'build_contac
 DATES = 'NATAL & TAHUN BARU  ·  14 – 31 DES 2026'   # the NATARU lettering itself is AI-drawn in foto.png
 PCT, WHAT, TERMS = '30%', 'Treatment tertentu', ('Wajib reservasi + full payment', 'Tidak bisa dadakan')
 RED, RED_D = (206, 32, 48), (120, 14, 34)
+from pertajam_foto import tajam
 PHOTO_DY, PHOTO_SCALE = 225, .9                  # art placed so its lettering clears the header and the window clears the plaque
 def M(s, w):
     f = ImageFont.truetype(FONTS + 'montserrat.ttf', s); f.set_variation_by_axes([w]); return f
@@ -15,7 +16,7 @@ def M(s, w):
 # fit between header and plaque, over a blurred, stretched copy of itself so the sides stay soft bokeh
 ph = Image.open(DIR + 'foto.png').convert('RGB')
 bg = ph.resize((W, round(ph.height * W / ph.width)), Image.LANCZOS).crop((0, 0, W, H)).resize((W, H)).filter(ImageFilter.GaussianBlur(40))
-pw_ = round(W * PHOTO_SCALE); art = ph.resize((pw_, round(ph.height * pw_ / ph.width)), Image.LANCZOS)
+pw_ = round(W * PHOTO_SCALE); art = tajam(ph.resize((pw_, round(ph.height * pw_ / ph.width)), Image.LANCZOS))   # enlarged slightly, so sharpened to stay crisp in the download
 fm = Image.new('L', art.size, 0); ImageDraw.Draw(fm).rectangle((60, 60, art.width - 60, art.height - 60), fill=255)
 scene = bg.copy(); scene.paste(art, ((W - pw_) // 2, PHOTO_DY), fm.filter(ImageFilter.GaussianBlur(40)))
 mix = np.clip((np.arange(H, dtype=np.float32) - 430) / 150, 0, 1)[:, None, None]      # header rows melt into the art

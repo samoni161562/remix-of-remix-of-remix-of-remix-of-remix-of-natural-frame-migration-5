@@ -79,3 +79,5 @@
 - [x] Poster Nataru dirombak: judul NATARU berhias dekor Natal & Tahun Baru (AI), dua orang keluar dari jendela
 - [x] Daftar harga Cowok promo Nataru: hanya Hair Styling diskon 30%; Hair Cut, Addition dan Paket Ekonomis harga normal
 - [x] Slide Harga Beauty dan Cowok: latar bawah tanpa bayangan, diteruskan sampai tepi bawah
+- [x] Slide Harga Beauty dan Cowok: latar atas tanpa gradasi
+- [x] Unduhan harga Beauty, harga Cowok dan poster promo: teks dan gambar tajam
