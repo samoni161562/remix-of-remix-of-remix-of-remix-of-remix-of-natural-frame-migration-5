@@ -81,3 +81,5 @@
 - [x] Slide Harga Beauty dan Cowok: latar bawah tanpa bayangan, diteruskan sampai tepi bawah
 - [x] Slide Harga Beauty dan Cowok: latar atas tanpa gradasi
 - [x] Unduhan harga Beauty, harga Cowok dan poster promo: teks dan gambar tajam
+- [ ] Video poster promo Nataru: jendela terbuka, dipasang di grup PROMO
+- [ ] Video Nataru: Santa kecil memasang lampu dan dekorasi di tulisan NATARU
