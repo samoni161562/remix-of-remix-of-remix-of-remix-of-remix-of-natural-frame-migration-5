@@ -89,3 +89,4 @@
 - [x] Story Pedicure: foto penuh sampai tepi atas, tanpa bayangan atau gradasi putih; area aman feed 3:4 tetap
 - [x] Story Pedicure: samakan jarak header pada crop kisi Instagram 3:4 dengan desain feed
 - [x] Ganti Story Pedicure dengan foto nail art terbaru pada slot yang sama, tanpa menambah desain
+- [x] Story Pedicure: kembalikan ke foto pedicure kiriman terbaru pada slot yang sama, tanpa menambah desain
