@@ -75,6 +75,6 @@
 - [x] CBD Hair Mask & Creambath: slide promo (Creambath start 80.000) dengan frame Beauty tanpa kepang, teks dan gambar kualitas tinggi, tampil di Cewek Terbaru
 - [x] CBD Creambath: hapus tiga garis hiasan di samping harga, teks dilonggarkan (kutipan bawah dihapus)
 - [x] Poster promo Nataru (diskon 30% treatment tertentu, 14–31 Des 2026, wajib reservasi full payment) menggantikan Poster Promo weekend
-- [ ] Daftar harga promo Nataru 30%: menunggu permintaan dan daftar treatment dari pemilik
+- [x] Daftar harga Beauty promo Nataru 30%: bundling, haircut & styling, motif, motif sulit, aksesoris tidak promo; kuku asli polos & kuku asli kaki 35.000
 - [x] Poster Nataru dirombak: judul NATARU berhias dekor Natal & Tahun Baru (AI), dua orang keluar dari jendela
-- [ ] Ubah harga daftar Beauty & Cowok untuk promo Nataru (desain sudah Nataru, kolom masih "PROMO 50%/20%" — menunggu harga dari pemilik)
+- [ ] Ubah harga daftar Cowok untuk promo Nataru (desain sudah Nataru, kolom masih "PROMO 50%/20%" — menunggu ketentuan dari pemilik)

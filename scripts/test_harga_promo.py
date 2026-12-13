@@ -1,4 +1,4 @@
-"""Run: python3 scripts/test_harga_promo.py  — weekend promo rule: every treatment is 50% off the normal price, except GGS Cowok haircuts and haircut packages: 20% off."""
+"""Run: python3 scripts/test_harga_promo.py  — GGS Cowok weekend promo: 50% off, haircuts and haircut packages 20% off. GGS Beauty Nataru promo: 30% off with the owner's exceptions."""
 from harga_promo import harga_promo, promo_baris, SLIDES, SLIDES_COWOK, DISKON, DISKON_COWOK, DISKON_BEAUTY, DISKON_NATARU_BEAUTY
 
 def test_single_price_is_halved():
@@ -71,6 +71,10 @@ def test_cowok_haircut_packages_are_20_percent_off():
 def test_cowok_other_treatments_stay_50_percent_off():
     assert cowok_promo('Keramas') == '5.000'
     assert cowok_promo('Colouring Bleaching') == '175.000'
+
+def test_beauty_children_haircut_is_not_in_the_promo_but_other_children_treatments_are():
+    kids = dict((r[0], promo_baris(r[0], r[1], DISKON_BEAUTY.get(t, DISKON_NATARU_BEAUTY))) for _, secs in SLIDES for t, rs in secs if t == 'Khusus Treatment Anak' for r in rs)
+    assert kids['Potong rambut'] is None and kids['Creambath'] == '56.000' and kids['Nail art'] == '24.500'
 
 def test_cowok_price_list_is_complete():
     assert sum(len(rows) for _, secs in SLIDES_COWOK for _, rows in secs) == 21

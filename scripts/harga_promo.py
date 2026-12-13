@@ -1,4 +1,4 @@
-"""GGS Beauty price list (from the owner's GGS-Price-List.pdf), GGS Cowok price list (from the owner's GGS.png, written out
+"""GGS Beauty price list (from the owner's GGS-Price-List.pdf; Nataru promo: DISKON_NATARU_BEAUTY), GGS Cowok price list (from the owner's GGS.png, written out
 in full rupiah so halves like 12.500 stay exact) and the weekend promo rule: 50% off every normal price, except the GGS Cowok
 sections in DISKON_COWOK (everything that includes a haircut), which get 20% off. GGS Beauty exceptions: sections in DISKON_BEAUTY
 (0 = not in the promo), rows in TANPA_DISKON (normal price only) and rows in HARGA_KHUSUS (a promo price the owner set by hand)."""
@@ -9,7 +9,7 @@ DISKON_COWOK = {'Hair Cut': 0.2, 'Paket Ekonomis': 0.2}      # GGS Cowok section
 
 DISKON_NATARU_BEAUTY = 0.3                                   # GGS Beauty Nataru promo (14-31 Dec 2026): 30% off unless listed below
 DISKON_BEAUTY = {'Bundling Package': 0, 'Haircuts & Styling': 0}   # GGS Beauty section title -> discount; 0 means normal price only
-TANPA_DISKON = {'Motif', 'Motif sulit', 'Tambah aksesoris'}  # rows that stay at the normal price
+TANPA_DISKON = {'Motif', 'Motif sulit', 'Tambah aksesoris', 'Potong rambut'}  # rows that stay at the normal price (haircuts, also the children's one)
 HARGA_KHUSUS = {'Kuku asli polos/glitter': '35.000', 'Kuku asli kaki': '35.000'}     # row -> promo price set by the owner
 
 def rupiah(n):
