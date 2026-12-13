@@ -76,3 +76,4 @@
 - [x] CBD Creambath: hapus tiga garis hiasan di samping harga, teks dilonggarkan (kutipan bawah dihapus)
 - [x] Poster promo Nataru (diskon 30% treatment tertentu, 14–31 Des 2026, wajib reservasi full payment) menggantikan Poster Promo weekend
 - [ ] Daftar harga promo Nataru 30%: menunggu permintaan dan daftar treatment dari pemilik
+- [x] Poster Nataru dirombak: judul NATARU berhias dekor Natal & Tahun Baru (AI), dua orang keluar dari jendela
