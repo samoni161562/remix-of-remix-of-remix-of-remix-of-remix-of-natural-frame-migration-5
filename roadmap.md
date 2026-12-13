@@ -85,3 +85,4 @@
 - [x] Video Nataru: Santa kecil memasang lampu dan dekorasi di tulisan NATARU
 - [x] Video Nataru berakhir persis sama dengan poster PNG
 - [x] Video Nataru: unduhan HD 2160 × 2880, tajam di HP (lewat Simpan Video)
+- [x] Foto pedicure baru: Story 9:16 dengan area aman sampul feed 3:4, identitas Beauty tetap
