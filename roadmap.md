@@ -77,3 +77,4 @@
 - [x] Poster promo Nataru (diskon 30% treatment tertentu, 14–31 Des 2026, wajib reservasi full payment) menggantikan Poster Promo weekend
 - [ ] Daftar harga promo Nataru 30%: menunggu permintaan dan daftar treatment dari pemilik
 - [x] Poster Nataru dirombak: judul NATARU berhias dekor Natal & Tahun Baru (AI), dua orang keluar dari jendela
+- [ ] Ubah harga daftar Beauty & Cowok untuk promo Nataru (desain sudah Nataru, kolom masih "PROMO 50%/20%" — menunggu harga dari pemilik)
