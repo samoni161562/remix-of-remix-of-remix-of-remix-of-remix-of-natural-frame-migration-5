@@ -29,7 +29,7 @@ import nailArt2 from "@/assets/ggs-beauty-nail-art-foto-baru-02.png.asset.json";
 import nailArt4 from "@/assets/ggs-beauty-nail-art-jam-buka-tajam-04.png.asset.json";
 import videoNataru from "@/assets/ggs-promo-nataru-video-hd.mp4.asset.json";
 import videoMajalah from "@/assets/ggs-beauty-hari-ini-grid.mp4.asset.json";
-import storyPedicure from "@/assets/ggs-beauty-story-pedicure-full.png.asset.json";
+import storyPedicure from "@/assets/ggs-beauty-story-pedicure-full-rapi.png.asset.json";
 import contactCenter from "@/assets/ggs-contact-center-beauty-barber.png.asset.json";
 import { PakemCowok } from "@/components/pakem-cowok";
 import { siapkanUnduhan, unduh } from "@/lib/unduh";

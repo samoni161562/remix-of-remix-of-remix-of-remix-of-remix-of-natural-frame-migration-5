@@ -10,14 +10,17 @@ exec(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), 'build_nail_b
 from pertajam_foto import tajam
 
 TOP, SH = 480, 3840
+# Instagram's adjustable profile-grid crop in the owner's screenshot sits 120 px below the
+# mathematical centre; compensate so the visible header keeps the feed design's original inset.
+HEADER_DROP = 120
 photo = Image.open(os.environ['PHOTO']).convert('RGB')
 story = ImageOps.fit(photo, (W, SH), method=Image.Resampling.LANCZOS, centering=(.5, .5))
 story = tajam(story, 1.2, 50, 2)
 
 # Full, undimmed photo behind the unchanged header artwork; no overlay above it.
-story.paste(logo, (LOGO_BOX[0], LOGO_BOX[1] + TOP), logo)
-story.paste(word_keyline, (WORD_POS[0], WORD_POS[1] + TOP), word_keyline)
-story.paste(word_big, (WORD_POS[0], WORD_POS[1] + TOP), word_big)
+story.paste(logo, (LOGO_BOX[0], LOGO_BOX[1] + TOP + HEADER_DROP), logo)
+story.paste(word_keyline, (WORD_POS[0], WORD_POS[1] + TOP + HEADER_DROP), word_keyline)
+story.paste(word_big, (WORD_POS[0], WORD_POS[1] + TOP + HEADER_DROP), word_big)
 
 # Original footer, without an added shadow, inside the feed-safe crop; extend only its final
 # colour row through the lower Story interface margin so no contact text sits outside the crop.
