@@ -27,6 +27,7 @@ import cbdCreambath from "@/assets/ggs-beauty-cbd-creambath-lega.png.asset.json"
 import nailArt1 from "@/assets/ggs-beauty-nail-art-foto-baru-01.png.asset.json";
 import nailArt2 from "@/assets/ggs-beauty-nail-art-foto-baru-02.png.asset.json";
 import nailArt4 from "@/assets/ggs-beauty-nail-art-jam-buka-tajam-04.png.asset.json";
+import videoNataru from "@/assets/ggs-promo-nataru-santa-jendela.mp4.asset.json";
 import videoMajalah from "@/assets/ggs-beauty-hari-ini-grid.mp4.asset.json";
 import contactCenter from "@/assets/ggs-contact-center-beauty-barber.png.asset.json";
 import { PakemCowok } from "@/components/pakem-cowok";
@@ -50,6 +51,7 @@ type Poster = { label: string; src: string; file: string; alt: string; height?: 
 
 const PROMO: Poster[] = [
   { label: "Poster Promo Nataru", src: promo.url, file: "ggs-promo-nataru-diskon-30-HD.png", alt: "GGS Beauty dan GGS Barber, promo Nataru (Natal & Tahun Baru) 14 – 31 Desember 2026: cewek dan cowok bertopi Santa keluar dari jendela berhias Natal di bawah tulisan NATARU berhias dekor Natal dan Tahun Baru, diskon 30% untuk treatment tertentu, wajib reservasi dengan full payment, tidak bisa dadakan" },
+  { label: "Video Promo Nataru", src: videoNataru.url, file: "ggs-promo-nataru-video.mp4", alt: "Video promo Nataru: Santa kecil memasang hiasan di tulisan NATARU, lalu jendela merah terbuka dan cewek-cowok bertopi Santa keluar melambai; berakhir sama dengan poster promo", video: { poster: promo.url } },
   { label: "Reminder Minggu", src: reminder.url, file: "ggs-reminder-promo-minggu-13-desember-HD.png", alt: "GGS Beauty dan GGS Barber, reminder promo weekend: besok Minggu, 13 Desember 2026, wajib reservasi, reservasi hari ini untuk treatment besok. Sudah reservasi promo berlaku, tanpa reservasi hanya diskon 15% dengan ketentuan dari admin" },
   { label: "Story Reservasi", src: story.url, file: "ggs-story-reservasi-minggu-13-HD.png", height: 3840, alt: "Story 9:16 GGS Beauty dan GGS Barber: jangan lupa reservasi buat besok ya, Minggu 13 Desember 2026, karena untuk dapatkan promo harus reservasi. Sudah reservasi promo berlaku, tanpa reservasi hanya diskon 15% dengan ketentuan dari admin" },
   { label: "Syarat Promo", src: syarat.url, file: "ggs-promo-weekend-syarat-booking-h1-HD.png", alt: "GGS Beauty dan GGS Barber, syarat promo weekend 12 – 13 Desember 2026: wajib booking H-1, sehari sebelum treatment. Sudah booking H-1 promo berlaku, datang tanpa reservasi hanya diskon 15% dengan ketentuan dari admin" },
