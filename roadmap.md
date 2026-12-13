@@ -88,3 +88,4 @@
 - [x] Foto pedicure baru: Story 9:16 dengan area aman sampul feed 3:4, identitas Beauty tetap
 - [x] Story Pedicure: foto penuh sampai tepi atas, tanpa bayangan atau gradasi putih; area aman feed 3:4 tetap
 - [x] Story Pedicure: samakan jarak header pada crop kisi Instagram 3:4 dengan desain feed
+- [x] Ganti Story Pedicure dengan foto nail art terbaru pada slot yang sama, tanpa menambah desain

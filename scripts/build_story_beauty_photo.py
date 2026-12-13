@@ -1,4 +1,4 @@
-"""Build a full-photo 2160x3840 Beauty pedicure Story with a centred 3:4 feed-safe crop.
+"""Build a full-photo 2160x3840 Beauty Story with a centred 3:4 feed-safe crop.
 The photo reaches the top edge: no paper cap, veil, fade or header shadow. The established Beauty
 logo, keylined wordmark and scalloped contact footer are reused unchanged from the full-frame nail
 slides. All branding and the treatment sit inside the central 2160x2880 crop; the footer continues

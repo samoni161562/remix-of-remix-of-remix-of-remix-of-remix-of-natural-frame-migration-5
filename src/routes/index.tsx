@@ -29,7 +29,7 @@ import nailArt2 from "@/assets/ggs-beauty-nail-art-foto-baru-02.png.asset.json";
 import nailArt4 from "@/assets/ggs-beauty-nail-art-jam-buka-tajam-04.png.asset.json";
 import videoNataru from "@/assets/ggs-promo-nataru-video-hd.mp4.asset.json";
 import videoMajalah from "@/assets/ggs-beauty-hari-ini-grid.mp4.asset.json";
-import storyPedicure from "@/assets/ggs-beauty-story-pedicure-full-rapi.png.asset.json";
+import storyNailArt from "@/assets/ggs-beauty-story-nail-art-full.png.asset.json";
 import contactCenter from "@/assets/ggs-contact-center-beauty-barber.png.asset.json";
 import { PakemCowok } from "@/components/pakem-cowok";
 import { siapkanUnduhan, unduh } from "@/lib/unduh";
@@ -81,7 +81,7 @@ const LIBUR: Poster[] = [
 ];
 
 const CEWEK_TERBARU: Poster[] = [
-  { label: "Story Pedicure", src: storyPedicure.url, file: "ggs-beauty-story-pedicure-full-HD.png", height: 3840, alt: "Story 9:16 GGS Beauty: foto penuh karyawan bermasker dan blazer pink melakukan perawatan kaki pelanggan, tanpa bayangan atau gradasi di atas, dengan logo Beauty dan kontak asli; seluruh isi penting aman dalam crop tengah 3:4 untuk sampul feed" },
+  { label: "Story Nail Art", src: storyNailArt.url, file: "ggs-beauty-story-nail-art-full-HD.png", height: 3840, alt: "Story 9:16 GGS Beauty: foto penuh dua tangan dengan kuku cokelat metalik dan perhiasan emas di atas nampan Beauty, tanpa bayangan atau gradasi di atas, dengan logo Beauty dan kontak asli; seluruh isi penting aman dalam crop kisi 3:4 untuk sampul feed" },
   { label: "CBD Creambath", src: cbdCreambath.url, file: "ggs-beauty-cbd-hair-mask-creambath-HD.png", alt: "GGS Beauty CBD Hair Mask & Creambath: rambut sehat, lembut dan berkilau; tangan memegang CBD Keratin Pro Daily Hair Mask di atas rambut cokelat panjang, manfaat menutrisi, melembutkan, melindungi dan mengurangi rambut rusak, Creambath start 80.000, logo bulat dan tulisan Beauty, pita footer asli tanpa kepang" },
   { label: "Treat Your Nails", src: treatNails.url, file: "ggs-beauty-treat-your-nails-HD.png", alt: "GGS Beauty Treat Your Nails: cari nail art yang pas untuk kamu, percayakan pada ahlinya; foto penuh kuku pink mengilap, label Hasil Tahan Lama, Trendy Design dan Suasana Relaks, promo mulai 35.000, logo bulat dan tulisan Beauty, pita footer asli tanpa kepang" },
   { label: "Nail Art 1", src: nailArt1.url, file: "ggs-beauty-nail-art-01-HD.png", alt: "GGS Beauty Nail Art slide 1: tangan bergelang dan bercincin emas dengan kuku cokelat metalik di atas nampan Beauty dan alas pink berkilau, foto penuh sampai tepi, logo bulat dan tulisan Beauty, pita footer asli" },
