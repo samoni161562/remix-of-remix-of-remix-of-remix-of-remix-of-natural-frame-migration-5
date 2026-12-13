@@ -90,3 +90,4 @@
 - [x] Story Pedicure: samakan jarak header pada crop kisi Instagram 3:4 dengan desain feed
 - [x] Ganti Story Pedicure dengan foto nail art terbaru pada slot yang sama, tanpa menambah desain
 - [x] Story Pedicure: kembalikan ke foto pedicure kiriman terbaru pada slot yang sama, tanpa menambah desain
+- [x] Nail Art 1 dan 2: ganti dengan foto kuku merah marun kiriman terbaru
