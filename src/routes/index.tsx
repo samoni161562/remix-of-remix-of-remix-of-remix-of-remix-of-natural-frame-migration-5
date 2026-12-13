@@ -6,7 +6,7 @@ import harga3 from "@/assets/ggs-harga-nataru-beauty-30-3-colour.png.asset.json"
 import harga4 from "@/assets/ggs-harga-nataru-beauty-30-4-treatment.png.asset.json";
 import harga5 from "@/assets/ggs-harga-nataru-beauty-30-5-massage.png.asset.json";
 import harga6 from "@/assets/ggs-harga-nataru-beauty-30-6-body.png.asset.json";
-import harga7 from "@/assets/ggs-harga-nataru-beauty-30-7-paket-anak.png.asset.json";
+import harga7 from "@/assets/ggs-harga-nataru-beauty-30-7-paket-anak-samakan.png.asset.json";
 import hargaCowok1 from "@/assets/ggs-harga-nataru-cowok-1-hair-cut-20.png.asset.json";
 import hargaCowok2 from "@/assets/ggs-harga-nataru-cowok-2-paket-20.png.asset.json";
 import beauty from "@/assets/ggs-feed-81-libur-tengah.png.asset.json";

@@ -10,7 +10,7 @@ DISKON_COWOK = {'Hair Cut': 0.2, 'Paket Ekonomis': 0.2}      # GGS Cowok section
 DISKON_NATARU_BEAUTY = 0.3                                   # GGS Beauty Nataru promo (14-31 Dec 2026): 30% off unless listed below
 DISKON_BEAUTY = {'Bundling Package': 0, 'Haircuts & Styling': 0}   # GGS Beauty section title -> discount; 0 means normal price only
 TANPA_DISKON = {'Motif', 'Motif sulit', 'Tambah aksesoris', 'Potong rambut'}  # rows that stay at the normal price (haircuts, also the children's one)
-HARGA_KHUSUS = {'Kuku asli polos/glitter': '35.000', 'Kuku asli kaki': '35.000'}     # row -> promo price set by the owner
+HARGA_KHUSUS = {'Kuku asli polos/glitter': '35.000', 'Kuku asli kaki': '35.000', 'Nail art': '35.000'}     # row -> promo price set by the owner
 
 def rupiah(n):
     return f'{n:,}'.replace(',', '.')
@@ -70,7 +70,7 @@ SLIDES = [
         ('Body massage + reflexy + scrub · 120 menit', '200.000'), ('Body massage + reflexy + totok wajah · 120 menit', '200.000'),
         ('Body massage + reflexy + kerok · 120 menit', '195.000'), ('Body massage + bekam', '170.000')]),
         ('Khusus Treatment Anak', [
-        ('Potong rambut', '70.000'), ('Nail art', '35.000'), ('Creambath', '80.000'), ('Treatment kutu (1-5 tahun)', '120.000')])]),
+        ('Potong rambut', '70.000'), ('Nail art', '50.000'), ('Creambath', '80.000'), ('Treatment kutu (1-5 tahun)', '175.000')])]),
 ]
 
 # GGS Cowok (Barber Hairstudio). Rows may carry a third item: what the package includes, drawn on a second line.

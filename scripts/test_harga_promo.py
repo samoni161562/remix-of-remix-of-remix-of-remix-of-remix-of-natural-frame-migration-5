@@ -74,7 +74,11 @@ def test_cowok_other_treatments_stay_50_percent_off():
 
 def test_beauty_children_haircut_is_not_in_the_promo_but_other_children_treatments_are():
     kids = dict((r[0], promo_baris(r[0], r[1], DISKON_BEAUTY.get(t, DISKON_NATARU_BEAUTY))) for _, secs in SLIDES for t, rs in secs if t == 'Khusus Treatment Anak' for r in rs)
-    assert kids['Potong rambut'] is None and kids['Creambath'] == '56.000' and kids['Nail art'] == '24.500'
+    assert kids['Potong rambut'] is None and kids['Creambath'] == '56.000'
+
+def test_beauty_children_nail_art_and_lice_match_the_main_list():
+    assert beauty_promo('Nail art') == ('50.000', '35.000')
+    assert beauty_promo('Treatment kutu (1-5 tahun)') == beauty_promo('Treatment kutu anak (1-5 th) + catok') == ('175.000', '122.500')
 
 def test_cowok_price_list_is_complete():
     assert sum(len(rows) for _, secs in SLIDES_COWOK for _, rows in secs) == 21
