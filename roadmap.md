@@ -91,3 +91,5 @@
 - [x] Ganti Story Pedicure dengan foto nail art terbaru pada slot yang sama, tanpa menambah desain
 - [x] Story Pedicure: kembalikan ke foto pedicure kiriman terbaru pada slot yang sama, tanpa menambah desain
 - [x] Nail Art 1 dan 2: ganti dengan foto kuku merah marun kiriman terbaru
+- [x] Nail Art 1: ganti dengan foto kuku motif pita terbaru pada slot yang sama
+- [x] Nail Art 2: ganti dengan foto kuku pink polka dot terbaru pada slot yang sama
