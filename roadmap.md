@@ -104,3 +104,4 @@
 - [x] Papan Ruang Nail Art: hiasan kilau diganti ilustrasi tangan berkuku
 - [x] SOP karyawan A4: Aturan Umum (ruang terapis steril, tempat menunggu, kebersihan) dan Menyambut Pelanggan per divisi (Kasir, Capster, Hairstylist, Terapis, Nail Artist)
 - [x] SOP lembar 3: kata-kata sapaan Terapis, Nail Artist (model, cat, pastikan harga promo/tidak), Hairstylist (model, sesuai/belum) dan Colouring (warna, contoh, tes ujung rambut dulu)
+- [x] SOP lembar 4: Tanggung Jawab Pekerjaan, Larangan Selama Jam Kerja, Sanksi dan Evaluasi (dari daftar kiriman pemilik)

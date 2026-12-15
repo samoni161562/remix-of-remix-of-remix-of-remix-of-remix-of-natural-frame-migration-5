@@ -36,6 +36,29 @@ ATURAN = ('Aturan Umum Karyawan', 'Wajib dipatuhi seluruh karyawan GGS Beauty & 
         'Buang sampah pada tempatnya; jaga ruang tengah, area depan, dan toilet tetap bersih.',
         'Jaga kebersihan diri: badan, pakaian, dan kuku selalu bersih dan rapi.')),
 ))
+# owner's own list (sections D, E and I of their rule book); a section may carry an intro line before its steps
+TANGGUNG = ('Tanggung Jawab & Sanksi', 'Tanggung jawab pekerjaan, larangan selama jam kerja, serta sanksi dan evaluasi', 'tanggung-jawab-sanksi', (
+    ('A', 'TANGGUNG JAWAB PEKERJAAN', (
+        'Setiap karyawan wajib menjalankan tugas sesuai posisi masing-masing.',
+        'Tidak boleh memilih-milih pekerjaan.',
+        'Wajib membantu rekan kerja ketika dibutuhkan dan pekerjaan sendiri sudah terkendali.',
+        'Peralatan kerja harus dibersihkan setelah digunakan.',
+        'Area kerja harus selalu bersih dan rapi.',
+        'Periksa kembali peralatan sebelum dan sesudah bekerja.',
+        'Dilarang membiarkan pelanggan menunggu tanpa kepastian.',
+        'Setiap karyawan bertanggung jawab atas hasil pekerjaannya.')),
+    ('B', 'LARANGAN SELAMA JAM KERJA', (
+        'Dilarang bermain HP untuk kepentingan pribadi saat melayani pelanggan.',
+        'Dilarang tidur atau bermalas-malasan saat jam kerja.',
+        'Dilarang bergosip, bertengkar, atau membuat kelompok yang menimbulkan perpecahan.')),
+    ('C', 'SANKSI DAN EVALUASI', (
+        'Teguran lisan.',
+        'Teguran tertulis.',
+        'Surat peringatan sesuai tingkat pelanggaran.',
+        'Evaluasi kinerja dan pembinaan.',
+        'Tindakan lanjutan sesuai peraturan perusahaan dan ketentuan ketenagakerjaan yang berlaku.'),
+     'Pelanggaran terhadap peraturan akan ditindaklanjuti secara bertahap dan proporsional:'),
+))
 SAMBUT_SEMUA = ('UNTUK SEMUA KARYAWAN', (
     'Begitu pelanggan masuk: berdiri, tersenyum, dan tatap pelanggan.',
     'Ucapkan salam: “Selamat datang di GGS, ada yang bisa kami bantu?”',
@@ -154,12 +177,16 @@ def main():
 
     pages = []
     # sheet 1: general rules
-    title, sub, slug, sections = ATURAN
-    img, d, y = sheet(title, sub)
-    for tag, name, items in sections:
-        y = heading(d, M, y, W - 2 * M, tag, name) + 38
-        y = steps(d, M + 40, y, W - 2 * M - 80, items, 50, 14) + 34
-    pages.append((slug, img, y))
+    def rules(spec, size, gap):
+        title, sub, slug, sections = spec
+        img, d, y = sheet(title, sub)
+        for tag, name, items, *intro in sections:
+            y = heading(d, M, y, W - 2 * M, tag, name) + 38
+            for line in wrap(d, intro[0], font(size, 600), W - 2 * M - 80) if intro else ():
+                d.text((M + 40, y), line, font=font(size, 600), fill=WINE); y += round(size * 1.3)
+            y = steps(d, M + 40, y + (gap if intro else 0), W - 2 * M - 80, items, size, gap) + 34
+        return slug, img, y
+    pages.append(rules(ATURAN, 50, 14))
 
     # sheet 2: welcoming customers, per division
     img, d, y = sheet('Menyambut Pelanggan', 'Senyum, salam, sapa: setiap pelanggan disambut sejak masuk pintu')
@@ -193,6 +220,9 @@ def main():
         steps(d, M + 40, y + 130, cw - 80, items, 48, 18, colour)
         y = bottom + 44
     pages.append(('kata-sapaan', img, y - 44))
+
+    # sheet 4: responsibilities, prohibitions, sanctions
+    pages.append(rules(TANGGUNG, 58, 26))
 
     for slug, img, end in pages:
         assert end < H - 160, f'{slug} overflows the sheet: {end}'
