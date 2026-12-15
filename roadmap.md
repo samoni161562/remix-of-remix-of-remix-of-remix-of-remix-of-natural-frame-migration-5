@@ -100,3 +100,4 @@
 - [x] Nail Art 1: ganti dengan foto kuku motif pita terbaru pada slot yang sama
 - [x] Nail Art 2: ganti dengan foto kuku pink polka dot terbaru pada slot yang sama
 - [x] Papan pintu Ruang Terapis 1–3 (30 × 12 cm, 300 dpi) dengan identitas Beauty, di grup Papan Ruangan + PDF cetak
+- [x] Papan pintu Ruang Nail Art, desain dan ukuran sama dengan Ruang Terapis
