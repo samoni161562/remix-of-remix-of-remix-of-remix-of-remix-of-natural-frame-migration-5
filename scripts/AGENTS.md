@@ -1,5 +1,7 @@
 # Poster scripts
 
+- Recruitment feed posters use `build_loker_beauty.py` with the original Beauty header/footer and a beauty-light salon photo; draw recruitment text separately at full PNG resolution. Why: preserve brand identity and legible HD downloads without generated text artifacts.
+
 - `build_treat_nails_beauty.py` execs `build_nail_beauty.py` above its `# --- pages` marker and redraws every text over a text-free photo. Why: one full-frame Beauty identity, crisp text.
 - Collab posters share one frame: `scripts/build_libur_collab.py` builds header, photos and footer above its `# --- content` marker, and other collab scripts exec that part and draw only their own content. Why: one place to change the shared Beauty x Cowok identity.
 - Story posters (9:16, 2160x3840) exec the lifted collab frame and re-lay it on the taller canvas: header pushed down, footer lifted, the ribbon's last row repeated to the bottom edge. Why: Instagram's story bars must not cover the branding or the contact rows.

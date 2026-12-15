@@ -1,5 +1,7 @@
 # Roadmap
 
+- [ ] Poster feed Instagram loker terapis cewek: berpengalaman, syarat tambahan relevan, identitas Beauty dan unduhan HD.
+
 - [x] GGS Beauty: logo dan teks header disamakan ukurannya dengan GGS Cowok
 - [x] GGS Beauty: pita bawah bergelombang dengan hiasan kepang dan pita
 - [x] GGS Beauty: hapus hiasan kepang/pita di atas footer (tepi bergelombang tetap)
