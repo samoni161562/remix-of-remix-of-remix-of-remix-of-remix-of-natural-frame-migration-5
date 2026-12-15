@@ -31,6 +31,9 @@ import videoNataru from "@/assets/ggs-promo-nataru-video-hd.mp4.asset.json";
 import videoMajalah from "@/assets/ggs-beauty-hari-ini-grid.mp4.asset.json";
 import storyPedicure from "@/assets/ggs-beauty-story-pedicure-full.png.asset.json";
 import lokerBeauty from "@/assets/ggs-beauty-loker-terapis-papan-ai.png.asset.json";
+import papan1 from "@/assets/ggs-beauty-papan-ruang-terapis-1.png.asset.json";
+import papan2 from "@/assets/ggs-beauty-papan-ruang-terapis-2.png.asset.json";
+import papan3 from "@/assets/ggs-beauty-papan-ruang-terapis-3.png.asset.json";
 import contactCenter from "@/assets/ggs-contact-center-beauty-barber.png.asset.json";
 import { PakemCowok } from "@/components/pakem-cowok";
 import { siapkanUnduhan, unduh } from "@/lib/unduh";
@@ -101,6 +104,12 @@ const CONTACT: Poster[] = [
   { label: "Contact Center", src: contactCenter.url, file: "ggs-contact-center-beauty-barber-HD.png", alt: "Contact Center GGS Beauty dan GGS Barber: kode QR WhatsApp, GGS Beauty WA 0823-4277-7723 Instagram @ggsbeauty.hair.co, GGS Barber WA 0813-3335-9200 Instagram @hairstudio.ggs.grt" },
 ];
 
+const PAPAN: Poster[] = [
+  { label: "Ruang Terapis 1", src: papan1.url, file: "ggs-beauty-papan-ruang-terapis-1-HD.png", width: 3543, height: 1417, alt: "Papan pintu GGS Beauty Salon & Spa: Ruang Terapis 1, ukuran cetak 30 × 12 cm, logo Beauty di kiri dan nomor ruangan dalam lingkaran di kanan" },
+  { label: "Ruang Terapis 2", src: papan2.url, file: "ggs-beauty-papan-ruang-terapis-2-HD.png", width: 3543, height: 1417, alt: "Papan pintu GGS Beauty Salon & Spa: Ruang Terapis 2, ukuran cetak 30 × 12 cm, logo Beauty di kiri dan nomor ruangan dalam lingkaran di kanan" },
+  { label: "Ruang Terapis 3", src: papan3.url, file: "ggs-beauty-papan-ruang-terapis-3-HD.png", width: 3543, height: 1417, alt: "Papan pintu GGS Beauty Salon & Spa: Ruang Terapis 3, ukuran cetak 30 × 12 cm, logo Beauty di kiri dan nomor ruangan dalam lingkaran di kanan" },
+];
+
 const GROUPS = [
   { label: "Promo Bersama", posters: PROMO },
   { label: "Harga Beauty", posters: HARGA_BEAUTY },
@@ -109,6 +118,7 @@ const GROUPS = [
   { label: "Pakem Cowok", posters: [] },
   { label: "Cewek Terbaru", posters: CEWEK_TERBARU },
   { label: "Contact Center", posters: CONTACT },
+  { label: "Papan Ruangan", posters: PAPAN },
 ];
 
 const selectClass =
