@@ -70,6 +70,30 @@ DIVISI = (
         'Jelaskan harga sesuai desain sebelum mulai mengerjakan.',
         'Selesai: perlihatkan hasil dan beri tahu cara merawat kuku.')),
 )
+# spoken scripts before the work starts: (division, accent, lines)
+SAPAAN = (
+    ('TERAPIS  ·  SEBELUM MEMULAI TERAPI', ROSE, (
+        '“Selamat datang, Kak. Perkenalkan, saya [nama], terapis yang akan melayani Kakak hari ini.”',
+        '“Hari ini Kakak ambil treatment [nama treatment], ya? Ada keluhan atau bagian yang ingin difokuskan?”',
+        '“Apakah Kakak punya alergi atau kulit sensitif?”',
+        '“Kalau tekanannya terlalu kuat atau kurang, bilang saja ya, Kak. Kita mulai sekarang, ya.”')),
+    ('NAIL ARTIST  ·  SEBELUM PASANG KUKU', WINE, (
+        '“Halo, Kak. Saya [nama], yang akan mengerjakan kuku Kakak hari ini.”',
+        '“Mau model seperti apa, Kak? Ada contoh fotonya, atau mau lihat katalog kami?”',
+        '“Mau pakai cat yang mana, Kak? Silakan pilih warnanya.”',
+        '“Kakak pakai promo atau tidak?” Pastikan harganya dulu, dengan promo atau harga normal.',
+        '“Jadi modelnya [model], catnya [cat], harganya [harga] ya, Kak. Sudah sesuai? Kalau sudah, saya mulai, ya.”')),
+    ('HAIRSTYLIST  ·  POTONG & STYLING', ROSE, (
+        '“Halo, Kak. Saya [nama], hairstylist Kakak hari ini.”',
+        '“Pengin modelnya seperti apa, Kak? Ada contoh fotonya?”',
+        'Ulangi permintaannya: “Jadi modelnya seperti ini dan panjangnya segini ya, Kak?”',
+        'Selesai, perlihatkan dengan cermin: “Sudah sesuai, Kak, atau masih ada yang mau dirapikan?”')),
+    ('HAIRSTYLIST  ·  COLOURING', GOLD, (
+        '“Mau warna apa, Kak? Contohnya seperti apa? Boleh tunjukkan fotonya atau pilih dari katalog warna.”',
+        '“Sebelum dicat semua, saya tes dulu di ujung rambut ya, Kak, supaya warnanya pasti.”',
+        'Setelah tes, tunjukkan hasilnya: “Warnanya sudah sesuai, Kak?”',
+        'Sudah sesuai: “Baik, saya lanjutkan cat ke seluruh rambut ya, Kak.” Belum sesuai: sesuaikan warnanya dan tes ulang, jangan langsung dicat keseluruhan.')),
+)
 PAMIT = ('SAAT PELANGGAN PULANG', '“Terima kasih, Kak. Ditunggu kedatangannya kembali.”')
 FOOT = 'SOP KARYAWAN  ·  GGS BEAUTY SALON & SPA  ×  GGS BARBER HAIRSTUDIO'
 
@@ -158,6 +182,17 @@ def main():
     d.text((W // 2, y + 58), PAMIT[0], font=font(40, 700), fill=(240, 200, 150), anchor='mm')
     d.text((W // 2, y + 132), PAMIT[1], font=font(60, 600, True), fill=CARD, anchor='mm')
     pages.append(('menyambut-pelanggan', img, y + 200))
+
+    # sheet 3: what to say before starting, per division
+    img, d, y = sheet('Kata-kata Sapaan', 'Diucapkan dengan senyum sebelum mulai mengerjakan pelanggan')
+    for name, colour, items in SAPAAN:
+        cw = W - 2 * M
+        bottom = steps(ImageDraw.Draw(Image.new('RGB', (10, 10))), 0, y + 130, cw - 80, items, 48, 18) + 12
+        d.rounded_rectangle((M, y, M + cw, bottom), radius=52, fill=CARD, outline=colour, width=5)
+        heading(d, M, y, cw, '', name, colour)
+        steps(d, M + 40, y + 130, cw - 80, items, 48, 18, colour)
+        y = bottom + 44
+    pages.append(('kata-sapaan', img, y - 44))
 
     for slug, img, end in pages:
         assert end < H - 160, f'{slug} overflows the sheet: {end}'

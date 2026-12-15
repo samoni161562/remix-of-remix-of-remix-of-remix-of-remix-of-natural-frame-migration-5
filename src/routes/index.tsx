@@ -37,6 +37,7 @@ import papan3 from "@/assets/ggs-beauty-papan-ruang-terapis-3.png.asset.json";
 import papanNail from "@/assets/ggs-beauty-papan-ruang-nail-art-ilustrasi.png.asset.json";
 import sopAturan from "@/assets/ggs-sop-karyawan-aturan-umum.png.asset.json";
 import sopSambut from "@/assets/ggs-sop-karyawan-menyambut-pelanggan.png.asset.json";
+import sopSapaan from "@/assets/ggs-sop-karyawan-kata-sapaan.png.asset.json";
 import contactCenter from "@/assets/ggs-contact-center-beauty-barber.png.asset.json";
 import { PakemCowok } from "@/components/pakem-cowok";
 import { siapkanUnduhan, unduh } from "@/lib/unduh";
@@ -117,6 +118,7 @@ const PAPAN: Poster[] = [
 const SOP: Poster[] = [
   { label: "Aturan Umum Karyawan", src: sopAturan.url, file: "ggs-sop-karyawan-aturan-umum-A4.png", width: 2480, height: 3508, alt: "SOP karyawan GGS Beauty dan GGS Barber ukuran A4: aturan umum salon, ruang terapis wajib steril (dilarang tidur dan menunggu di ruang terapis), tempat menunggu di ruang tengah atau di depan, dan kebersihan" },
   { label: "Menyambut Pelanggan", src: sopSambut.url, file: "ggs-sop-karyawan-menyambut-pelanggan-A4.png", width: 2480, height: 3508, alt: "SOP menyambut pelanggan GGS Beauty dan GGS Barber ukuran A4: langkah untuk semua karyawan, lalu per divisi Resepsionis/Kasir, Capster, Terapis, Hairstylist dan Nail Artist, serta salam saat pelanggan pulang" },
+  { label: "Kata-kata Sapaan", src: sopSapaan.url, file: "ggs-sop-karyawan-kata-sapaan-A4.png", width: 2480, height: 3508, alt: "SOP kata-kata sapaan GGS ukuran A4: terapis sebelum memulai terapi; nail artist menanyakan model, cat, dan memastikan harga promo atau tidak sebelum pasang kuku; hairstylist menanyakan model dan memastikan sudah sesuai; colouring menanyakan warna dan contoh, tes di ujung rambut dulu, baru dicat keseluruhan bila sudah sesuai" },
 ];
 
 const GROUPS = [
