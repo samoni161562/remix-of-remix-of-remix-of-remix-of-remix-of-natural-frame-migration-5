@@ -1,11 +1,11 @@
 {
-  "version": 1,
   "asset_id": "1fd995d8-fce9-4c11-99f7-c66e7f0d7941",
-  "project_id": "c0dd079d-a3bc-45e2-970a-a6604d186736",
-  "url": "/__l5e/assets-v1/1fd995d8-fce9-4c11-99f7-c66e7f0d7941/ggs-beauty-loker-terapis-cewek.png",
-  "r2_key": "a/v1/c0dd079d-a3bc-45e2-970a-a6604d186736/1fd995d8-fce9-4c11-99f7-c66e7f0d7941/ggs-beauty-loker-terapis-cewek.png",
-  "original_filename": "ggs-beauty-loker-terapis-cewek.png",
-  "size": 1714470,
   "content_type": "image/png",
-  "created_at": "2026-12-15T03:47:05Z"
+  "created_at": "2026-12-15T03:47:05Z",
+  "original_filename": "ggs-beauty-loker-terapis-cewek.png",
+  "project_id": "d4f15610-3a44-4211-b417-d713844af6ef",
+  "r2_key": "a/v1/d4f15610-3a44-4211-b417-d713844af6ef/1fd995d8-fce9-4c11-99f7-c66e7f0d7941/ggs-beauty-loker-terapis-cewek.png",
+  "size": 1714470,
+  "url": "/__l5e/assets-v1/1fd995d8-fce9-4c11-99f7-c66e7f0d7941/ggs-beauty-loker-terapis-cewek.png",
+  "version": 1
 }
