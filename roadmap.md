@@ -1,5 +1,7 @@
 # Roadmap
 
+- [x] Poster loker AI: kembalikan header dan footer Beauty asli, ubah hanya bagian tengah.
+
 - [x] Ganti poster loker terapis dengan desain AI mengikuti contoh papan rekrutmen di pintu salon; periksa tulisan dan unduhan asli.
 
 - [x] Poster feed Instagram loker terapis cewek: berpengalaman, syarat tambahan relevan, identitas Beauty dan unduhan HD.
