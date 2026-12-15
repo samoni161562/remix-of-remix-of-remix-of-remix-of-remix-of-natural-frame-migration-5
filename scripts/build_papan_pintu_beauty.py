@@ -1,10 +1,11 @@
 """Beauty door signs ("Ruang Terapis N", "Ruang Nail Art"), 30 x 12 cm at 300 dpi (3543x1417), one PNG per room plus a print PDF.
-Usage: build_papan_pintu_beauty.py BASE NAIL_SLIDE FONTS_DIR OUTDIR
-BASE is the finished Beauty poster (paper and footer colours), NAIL_SLIDE a finished nail slide (HD logo disc).
+Usage: build_papan_pintu_beauty.py BASE NAIL_SLIDE FONTS_DIR OUTDIR ILLUSTRATION
+BASE is the finished Beauty poster (paper and footer colours), NAIL_SLIDE a finished nail slide (HD logo disc),
+ILLUSTRATION the AI nail-hand drawing on a plain pale background (asset ggs-beauty-ilustrasi-kuku.png).
 """
 import sys
 from pathlib import Path
-from PIL import Image, ImageDraw, ImageFont, ImageFilter
+from PIL import Image, ImageChops, ImageDraw, ImageFont, ImageFilter
 
 W, H, S = 3543, 1417, 2
 # (big word, room number or None, file slug, big word size)
@@ -16,7 +17,7 @@ LOGO_C, LOGO_R, LOGO_D = (309.55, 297.81), 167.3, 600   # HD logo circle on the 
 STRIP, RAD = 175, 48                                      # scalloped footer strip
 
 def main():
-    base_path, nail_path, fonts_dir, outdir = sys.argv[1:5]
+    base_path, nail_path, fonts_dir, outdir, illo_path = sys.argv[1:6]
     base, nail = Image.open(base_path).convert('RGB'), Image.open(nail_path).convert('RGB')
 
     def font(size, weight=500, serif=False):
@@ -44,6 +45,13 @@ def main():
         sd.ellipse(((x - step / 2) * S, (fy - step / 2) * S, (x + step / 2) * S, (fy + step / 2) * S), fill=255)
     sm = sm.resize((W, H), Image.LANCZOS)
 
+    # nail illustration (plain pale background keyed out), used on signs without a number
+    il = Image.open(illo_path).convert('RGB').crop((300, 40, 740, 970))
+    bg = il.getpixel((5, 5))
+    dist = ImageChops.difference(il, Image.new('RGB', il.size, bg)).convert('L', matrix=(1, 1, 1, 0))
+    hand = il.convert('RGBA'); hand.putalpha(dist.point(lambda v: max(0, min(255, (v - 14) * 9))).filter(ImageFilter.GaussianBlur(.7)))
+    hand = hand.resize((round(il.width * 1040 / il.height), 1040), Image.LANCZOS)
+
     pages = []
     for kind, room, slug, size in SIGNS:
         img = Image.new('RGB', (W, H), PAPER)
@@ -68,10 +76,12 @@ def main():
             img.paste(WINE, (nx - nr, mid - nr), core)
             ImageDraw.Draw(img).text((nx, mid - 18), str(room), font=font(430, 700, True), fill=PAPER, anchor='mm')
         else:
-            # no number: three four-point sparkles fill the right side
-            for sx, sy, sr, col in ((W - 560, mid - 20, 250, ROSE), (W - 330, mid - 270, 110, GOLD), (W - 800, mid + 250, 90, GOLD)):
-                t = sr * .16
-                d.polygon([(sx, sy - sr), (sx + t, sy - t), (sx + sr, sy), (sx + t, sy + t), (sx, sy + sr), (sx - t, sy + t), (sx - sr, sy), (sx - t, sy - t)], fill=col)
+            # no number: the nail illustration rises from the frame's bottom edge
+            bottom = fy - RAD - 50
+            img.paste(hand, (W - 560 - hand.width // 2, bottom - hand.height + 45), hand)
+            d.rectangle((60, bottom - 3, W - 60, bottom + 60), fill=PAPER)
+            img.paste(grad, (0, 0), sm)
+            d.rounded_rectangle((55, 55, W - 55, bottom), radius=70, outline=GOLD, width=7)
         out = Path(outdir) / f'ggs-beauty-papan-{slug}.png'
         img.save(out, dpi=(300, 300), optimize=True); pages.append(img); print(out, img.size)
     pages[0].save(Path(outdir) / 'ggs-beauty-papan-ruangan.pdf', save_all=True, append_images=pages[1:], resolution=300)

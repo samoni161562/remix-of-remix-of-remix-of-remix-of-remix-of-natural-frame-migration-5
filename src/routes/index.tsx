@@ -34,7 +34,7 @@ import lokerBeauty from "@/assets/ggs-beauty-loker-terapis-papan-ai.png.asset.js
 import papan1 from "@/assets/ggs-beauty-papan-ruang-terapis-1.png.asset.json";
 import papan2 from "@/assets/ggs-beauty-papan-ruang-terapis-2.png.asset.json";
 import papan3 from "@/assets/ggs-beauty-papan-ruang-terapis-3.png.asset.json";
-import papanNail from "@/assets/ggs-beauty-papan-ruang-nail-art.png.asset.json";
+import papanNail from "@/assets/ggs-beauty-papan-ruang-nail-art-ilustrasi.png.asset.json";
 import contactCenter from "@/assets/ggs-contact-center-beauty-barber.png.asset.json";
 import { PakemCowok } from "@/components/pakem-cowok";
 import { siapkanUnduhan, unduh } from "@/lib/unduh";
@@ -109,7 +109,7 @@ const PAPAN: Poster[] = [
   { label: "Ruang Terapis 1", src: papan1.url, file: "ggs-beauty-papan-ruang-terapis-1-HD.png", width: 3543, height: 1417, alt: "Papan pintu GGS Beauty Salon & Spa: Ruang Terapis 1, ukuran cetak 30 × 12 cm, logo Beauty di kiri dan nomor ruangan dalam lingkaran di kanan" },
   { label: "Ruang Terapis 2", src: papan2.url, file: "ggs-beauty-papan-ruang-terapis-2-HD.png", width: 3543, height: 1417, alt: "Papan pintu GGS Beauty Salon & Spa: Ruang Terapis 2, ukuran cetak 30 × 12 cm, logo Beauty di kiri dan nomor ruangan dalam lingkaran di kanan" },
   { label: "Ruang Terapis 3", src: papan3.url, file: "ggs-beauty-papan-ruang-terapis-3-HD.png", width: 3543, height: 1417, alt: "Papan pintu GGS Beauty Salon & Spa: Ruang Terapis 3, ukuran cetak 30 × 12 cm, logo Beauty di kiri dan nomor ruangan dalam lingkaran di kanan" },
-  { label: "Ruang Nail Art", src: papanNail.url, file: "ggs-beauty-papan-ruang-nail-art-HD.png", width: 3543, height: 1417, alt: "Papan pintu GGS Beauty Salon & Spa: Ruang Nail Art, ukuran cetak 30 × 12 cm, logo Beauty di kiri dan hiasan kilau di kanan" },
+  { label: "Ruang Nail Art", src: papanNail.url, file: "ggs-beauty-papan-ruang-nail-art-HD.png", width: 3543, height: 1417, alt: "Papan pintu GGS Beauty Salon & Spa: Ruang Nail Art, ukuran cetak 30 × 12 cm, logo Beauty di kiri dan ilustrasi tangan berkuku merah muda di kanan" },
 ];
 
 const GROUPS = [
