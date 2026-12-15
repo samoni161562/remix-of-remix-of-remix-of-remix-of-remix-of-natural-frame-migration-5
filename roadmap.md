@@ -102,3 +102,4 @@
 - [x] Papan pintu Ruang Terapis 1–3 (30 × 12 cm, 300 dpi) dengan identitas Beauty, di grup Papan Ruangan + PDF cetak
 - [x] Papan pintu Ruang Nail Art, desain dan ukuran sama dengan Ruang Terapis
 - [x] Papan Ruang Nail Art: hiasan kilau diganti ilustrasi tangan berkuku
+- [x] SOP karyawan A4: Aturan Umum (ruang terapis steril, tempat menunggu, kebersihan) dan Menyambut Pelanggan per divisi (Kasir, Capster, Hairstylist, Terapis, Nail Artist)

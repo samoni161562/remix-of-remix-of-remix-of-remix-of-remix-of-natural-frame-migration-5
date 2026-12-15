@@ -35,6 +35,8 @@ import papan1 from "@/assets/ggs-beauty-papan-ruang-terapis-1.png.asset.json";
 import papan2 from "@/assets/ggs-beauty-papan-ruang-terapis-2.png.asset.json";
 import papan3 from "@/assets/ggs-beauty-papan-ruang-terapis-3.png.asset.json";
 import papanNail from "@/assets/ggs-beauty-papan-ruang-nail-art-ilustrasi.png.asset.json";
+import sopAturan from "@/assets/ggs-sop-karyawan-aturan-umum.png.asset.json";
+import sopSambut from "@/assets/ggs-sop-karyawan-menyambut-pelanggan.png.asset.json";
 import contactCenter from "@/assets/ggs-contact-center-beauty-barber.png.asset.json";
 import { PakemCowok } from "@/components/pakem-cowok";
 import { siapkanUnduhan, unduh } from "@/lib/unduh";
@@ -112,6 +114,11 @@ const PAPAN: Poster[] = [
   { label: "Ruang Nail Art", src: papanNail.url, file: "ggs-beauty-papan-ruang-nail-art-HD.png", width: 3543, height: 1417, alt: "Papan pintu GGS Beauty Salon & Spa: Ruang Nail Art, ukuran cetak 30 × 12 cm, logo Beauty di kiri dan ilustrasi tangan berkuku merah muda di kanan" },
 ];
 
+const SOP: Poster[] = [
+  { label: "Aturan Umum Karyawan", src: sopAturan.url, file: "ggs-sop-karyawan-aturan-umum-A4.png", width: 2480, height: 3508, alt: "SOP karyawan GGS Beauty dan GGS Barber ukuran A4: aturan umum salon, ruang terapis wajib steril (dilarang tidur dan menunggu di ruang terapis), tempat menunggu di ruang tengah atau di depan, dan kebersihan" },
+  { label: "Menyambut Pelanggan", src: sopSambut.url, file: "ggs-sop-karyawan-menyambut-pelanggan-A4.png", width: 2480, height: 3508, alt: "SOP menyambut pelanggan GGS Beauty dan GGS Barber ukuran A4: langkah untuk semua karyawan, lalu per divisi Resepsionis/Kasir, Capster, Terapis, Hairstylist dan Nail Artist, serta salam saat pelanggan pulang" },
+];
+
 const GROUPS = [
   { label: "Promo Bersama", posters: PROMO },
   { label: "Harga Beauty", posters: HARGA_BEAUTY },
@@ -121,6 +128,7 @@ const GROUPS = [
   { label: "Cewek Terbaru", posters: CEWEK_TERBARU },
   { label: "Contact Center", posters: CONTACT },
   { label: "Papan Ruangan", posters: PAPAN },
+  { label: "SOP Karyawan", posters: SOP },
 ];
 
 const selectClass =
