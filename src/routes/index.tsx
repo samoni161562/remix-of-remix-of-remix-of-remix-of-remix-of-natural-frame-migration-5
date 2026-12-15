@@ -30,6 +30,7 @@ import nailArt4 from "@/assets/ggs-beauty-nail-art-jam-buka-tajam-04.png.asset.j
 import videoNataru from "@/assets/ggs-promo-nataru-video-hd.mp4.asset.json";
 import videoMajalah from "@/assets/ggs-beauty-hari-ini-grid.mp4.asset.json";
 import storyPedicure from "@/assets/ggs-beauty-story-pedicure-full.png.asset.json";
+import lokerBeauty from "@/assets/ggs-beauty-loker-terapis-cewek.png.asset.json";
 import contactCenter from "@/assets/ggs-contact-center-beauty-barber.png.asset.json";
 import { PakemCowok } from "@/components/pakem-cowok";
 import { siapkanUnduhan, unduh } from "@/lib/unduh";
@@ -81,6 +82,7 @@ const LIBUR: Poster[] = [
 ];
 
 const CEWEK_TERBARU: Poster[] = [
+  { label: "Loker Terapis Cewek", src: lokerBeauty.url, file: "ggs-beauty-loker-terapis-cewek-HD.png", alt: "Lowongan kerja terapis cewek GGS Beauty Salon & Spa: berpengalaman di bidang salon dan spa; jujur, disiplin dan bertanggung jawab; ramah dan komunikatif; menjaga kebersihan diri dan area kerja; mampu bekerja sama dalam tim. Kirim CV dan pengalaman kerja via WhatsApp 0823-4277-7723." },
   { label: "Story Pedicure", src: storyPedicure.url, file: "ggs-beauty-story-pedicure-full-HD.png", height: 3840, alt: "Story 9:16 GGS Beauty: foto penuh karyawan bermasker hijau tosca dan blazer pink melakukan pedicure dengan alat bor kuku elektrik pada kaki pelanggan, tanpa bayangan atau gradasi di atas, dengan logo Beauty dan kontak asli; seluruh isi penting aman dalam crop kisi 3:4 untuk sampul feed" },
   { label: "CBD Creambath", src: cbdCreambath.url, file: "ggs-beauty-cbd-hair-mask-creambath-HD.png", alt: "GGS Beauty CBD Hair Mask & Creambath: rambut sehat, lembut dan berkilau; tangan memegang CBD Keratin Pro Daily Hair Mask di atas rambut cokelat panjang, manfaat menutrisi, melembutkan, melindungi dan mengurangi rambut rusak, Creambath start 80.000, logo bulat dan tulisan Beauty, pita footer asli tanpa kepang" },
   { label: "Treat Your Nails", src: treatNails.url, file: "ggs-beauty-treat-your-nails-HD.png", alt: "GGS Beauty Treat Your Nails: cari nail art yang pas untuk kamu, percayakan pada ahlinya; foto penuh kuku pink mengilap, label Hasil Tahan Lama, Trendy Design dan Suasana Relaks, promo mulai 35.000, logo bulat dan tulisan Beauty, pita footer asli tanpa kepang" },
