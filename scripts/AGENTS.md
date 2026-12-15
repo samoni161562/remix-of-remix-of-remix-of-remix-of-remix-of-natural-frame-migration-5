@@ -1,6 +1,6 @@
 # Poster scripts
 
-- Recruitment feed posters use `build_loker_beauty.py` with the original Beauty header/footer and a beauty-light salon photo; draw recruitment text separately at full PNG resolution. Why: preserve brand identity and legible HD downloads without generated text artifacts.
+- AI recruitment poster revisions use the owner's chosen composition reference and salon photo through image editing, including text on the physical sign; keep native output dimensions in the poster entry. Why: match the requested creative scene without artificial upscaling or rebuilding generated text with code.
 
 - `build_treat_nails_beauty.py` execs `build_nail_beauty.py` above its `# --- pages` marker and redraws every text over a text-free photo. Why: one full-frame Beauty identity, crisp text.
 - Collab posters share one frame: `scripts/build_libur_collab.py` builds header, photos and footer above its `# --- content` marker, and other collab scripts exec that part and draw only their own content. Why: one place to change the shared Beauty x Cowok identity.

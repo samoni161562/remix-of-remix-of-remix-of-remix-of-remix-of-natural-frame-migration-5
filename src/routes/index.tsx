@@ -30,7 +30,7 @@ import nailArt4 from "@/assets/ggs-beauty-nail-art-jam-buka-tajam-04.png.asset.j
 import videoNataru from "@/assets/ggs-promo-nataru-video-hd.mp4.asset.json";
 import videoMajalah from "@/assets/ggs-beauty-hari-ini-grid.mp4.asset.json";
 import storyPedicure from "@/assets/ggs-beauty-story-pedicure-full.png.asset.json";
-import lokerBeauty from "@/assets/ggs-beauty-loker-terapis-cewek.png.asset.json";
+import lokerBeauty from "@/assets/ggs-beauty-loker-terapis-papan-ai.png.asset.json";
 import contactCenter from "@/assets/ggs-contact-center-beauty-barber.png.asset.json";
 import { PakemCowok } from "@/components/pakem-cowok";
 import { siapkanUnduhan, unduh } from "@/lib/unduh";
@@ -49,7 +49,7 @@ export const Route = createFileRoute("/")({
   component: Index,
 });
 
-type Poster = { label: string; src: string; file: string; alt: string; height?: number; video?: { poster: string } };
+type Poster = { label: string; src: string; file: string; alt: string; width?: number; height?: number; video?: { poster: string } };
 
 const PROMO: Poster[] = [
   { label: "Poster Promo Nataru", src: promo.url, file: "ggs-promo-nataru-diskon-30-HD.png", alt: "GGS Beauty dan GGS Barber, promo Nataru (Natal & Tahun Baru) 14 – 31 Desember 2026: cewek dan cowok bertopi Santa keluar dari jendela berhias Natal di bawah tulisan NATARU berhias dekor Natal dan Tahun Baru, diskon 30% untuk treatment tertentu, wajib reservasi dengan full payment, tidak bisa dadakan" },
@@ -82,7 +82,7 @@ const LIBUR: Poster[] = [
 ];
 
 const CEWEK_TERBARU: Poster[] = [
-  { label: "Loker Terapis Cewek", src: lokerBeauty.url, file: "ggs-beauty-loker-terapis-cewek-HD.png", alt: "Lowongan kerja terapis cewek GGS Beauty Salon & Spa: berpengalaman di bidang salon dan spa; jujur, disiplin dan bertanggung jawab; ramah dan komunikatif; menjaga kebersihan diri dan area kerja; mampu bekerja sama dalam tim. Kirim CV dan pengalaman kerja via WhatsApp 0823-4277-7723." },
+  { label: "Loker Terapis Cewek", src: lokerBeauty.url, file: "ggs-beauty-loker-terapis-papan-ai.png", width: 1536, height: 2048, alt: "Poster AI loker GGS Beauty: terapis berblazer pink memegang papan Lowongan Kerja Terapis Cewek di pintu salon pink, sudut pandang rendah seperti contoh. Berpengalaman di salon dan spa, jujur, disiplin dan bertanggung jawab, ramah dan komunikatif, menjaga kebersihan diri dan area kerja, mampu bekerja sama dalam tim. Kirim CV via WhatsApp 0823-4277-7723." },
   { label: "Story Pedicure", src: storyPedicure.url, file: "ggs-beauty-story-pedicure-full-HD.png", height: 3840, alt: "Story 9:16 GGS Beauty: foto penuh karyawan bermasker hijau tosca dan blazer pink melakukan pedicure dengan alat bor kuku elektrik pada kaki pelanggan, tanpa bayangan atau gradasi di atas, dengan logo Beauty dan kontak asli; seluruh isi penting aman dalam crop kisi 3:4 untuk sampul feed" },
   { label: "CBD Creambath", src: cbdCreambath.url, file: "ggs-beauty-cbd-hair-mask-creambath-HD.png", alt: "GGS Beauty CBD Hair Mask & Creambath: rambut sehat, lembut dan berkilau; tangan memegang CBD Keratin Pro Daily Hair Mask di atas rambut cokelat panjang, manfaat menutrisi, melembutkan, melindungi dan mengurangi rambut rusak, Creambath start 80.000, logo bulat dan tulisan Beauty, pita footer asli tanpa kepang" },
   { label: "Treat Your Nails", src: treatNails.url, file: "ggs-beauty-treat-your-nails-HD.png", alt: "GGS Beauty Treat Your Nails: cari nail art yang pas untuk kamu, percayakan pada ahlinya; foto penuh kuku pink mengilap, label Hasil Tahan Lama, Trendy Design dan Suasana Relaks, promo mulai 35.000, logo bulat dan tulisan Beauty, pita footer asli tanpa kepang" },
@@ -161,14 +161,14 @@ function Index() {
         {p.video ? (
           <video key={p.src} src={p.src} poster={p.video.poster} aria-label={p.alt} controls loop playsInline preload="metadata" className="aspect-[3/4] w-full bg-paper shadow-poster" />
         ) : (
-          <img key={p.src} src={p.src} alt={p.alt} width={2160} height={p.height ?? 2880} fetchPriority="high" className="h-auto w-full shadow-poster" />
+          <img key={p.src} src={p.src} alt={p.alt} width={p.width ?? 2160} height={p.height ?? 2880} fetchPriority="high" className="h-auto w-full shadow-poster" />
         )}
         <button
           type="button"
           onClick={() => unduh(p.src, p.file)}
           className="rounded-full bg-rose px-7 py-3 font-semibold text-paper shadow-poster transition hover:opacity-90"
         >
-          {p.video ? `Download ${p.label} (MP4${p.label.includes("Nataru") ? ", 2160 × 2880 HD" : ""})` : `Download PNG ${p.label} (2160 × ${p.height ?? 2880}, HD)`}
+          {p.video ? `Download ${p.label} (MP4${p.label.includes("Nataru") ? ", 2160 × 2880 HD" : ""})` : `Download PNG ${p.label} (${p.width ?? 2160} × ${p.height ?? 2880}, HD)`}
         </button>
         <p className="hidden text-center text-xs text-ink/60 [@media(pointer:coarse)]:block">
           Di HP: tekan tombol, lalu pilih <b>{p.video ? "Simpan Video" : "Simpan Gambar"}</b> supaya masuk Galeri.

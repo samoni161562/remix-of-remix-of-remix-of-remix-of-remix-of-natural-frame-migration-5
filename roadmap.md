@@ -1,5 +1,7 @@
 # Roadmap
 
+- [x] Ganti poster loker terapis dengan desain AI mengikuti contoh papan rekrutmen di pintu salon; periksa tulisan dan unduhan asli.
+
 - [x] Poster feed Instagram loker terapis cewek: berpengalaman, syarat tambahan relevan, identitas Beauty dan unduhan HD.
 
 - [x] GGS Beauty: logo dan teks header disamakan ukurannya dengan GGS Cowok
